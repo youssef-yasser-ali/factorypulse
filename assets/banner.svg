@@ -1,0 +1,56 @@
+<svg width="1280" height="360" viewBox="0 0 1280 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1280" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="100%" stop-color="#111114"/>
+    </linearGradient>
+    <radialGradient id="heroGlow" cx="18%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="360" rx="24" fill="url(#canvas)" stroke="#27272A" stroke-width="2"/>
+  <rect width="1280" height="360" rx="24" fill="url(#heroGlow)"/>
+
+  <!-- Subtle architectural grid -->
+  <g stroke="#27272A" stroke-opacity="0.35" stroke-width="1">
+    <line x1="0" y1="90" x2="1280" y2="90"/>
+    <line x1="0" y1="180" x2="1280" y2="180"/>
+    <line x1="0" y1="270" x2="1280" y2="270"/>
+    <line x1="320" y1="0" x2="320" y2="360"/>
+    <line x1="640" y1="0" x2="640" y2="360"/>
+    <line x1="960" y1="0" x2="960" y2="360"/>
+  </g>
+
+  <!-- Logo Mark -->
+  <rect x="84" y="106" width="148" height="148" rx="36" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <path d="M110 184H134L148 148L165 214L181 168L192 184H208" stroke="url(#wave)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="208" cy="184" r="5" fill="#38BDF8"/>
+
+  <!-- Wordmark & Subtitle -->
+  <text x="270" y="164" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.5">FactoryPulse</text>
+  <text x="272" y="206" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="22" font-weight="400">AI-Powered Smart Manufacturing &amp; Predictive Maintenance</text>
+
+  <!-- Tech Pills -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14" font-weight="500">
+    <rect x="272" y="232" width="92" height="32" rx="16" fill="#18181B" stroke="#27272A"/>
+    <text x="318" y="253" fill="#38BDF8" text-anchor="middle">FastAPI</text>
+
+    <rect x="376" y="232" width="124" height="32" rx="16" fill="#18181B" stroke="#27272A"/>
+    <text x="438" y="253" fill="#FAFAFA" text-anchor="middle">MQTT / HTTP</text>
+
+    <rect x="512" y="232" width="128" height="32" rx="16" fill="#18181B" stroke="#27272A"/>
+    <text x="576" y="253" fill="#FAFAFA" text-anchor="middle">TimescaleDB</text>
+
+    <rect x="652" y="232" width="124" height="32" rx="16" fill="#18181B" stroke="#27272A"/>
+    <text x="714" y="253" fill="#FAFAFA" text-anchor="middle">WebSockets</text>
+
+    <rect x="788" y="232" width="128" height="32" rx="16" fill="#18181B" stroke="#27272A"/>
+    <text x="852" y="253" fill="#FAFAFA" text-anchor="middle">Figma Plugin</text>
+  </g>
+</svg>
