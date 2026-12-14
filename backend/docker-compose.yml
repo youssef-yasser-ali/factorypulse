@@ -1,0 +1,58 @@
+services:
+  db:
+    image: timescale/timescaledb:latest-pg16
+    container_name: factorypulse-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-factorypulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-factorypulse}
+      POSTGRES_DB: ${POSTGRES_DB:-factorypulse}
+    ports:
+      - "5432:5432"
+    volumes:
+      - timescaledb_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-factorypulse} -d ${POSTGRES_DB:-factorypulse}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: factorypulse-mqtt
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: factorypulse-api
+    depends_on:
+      db:
+        condition: service_healthy
+      mqtt:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-factorypulse}:${POSTGRES_PASSWORD:-factorypulse}@db:5432/${POSTGRES_DB:-factorypulse}
+      AUTO_CREATE_TABLES: "false"
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-production-32-chars-min}
+      AI_MODE: ${AI_MODE:-mock}
+      AI_SERVICE_URL: ${AI_SERVICE_URL:-http://ai-service:8001}
+      AI_SERVICE_KEY: ${AI_SERVICE_KEY:-fp-ai-dev-key}
+      MQTT_ENABLED: "true"
+      MQTT_BROKER_HOST: mqtt
+      MQTT_BROKER_PORT: "1883"
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+volumes:
+  timescaledb_data:
+  mosquitto_data:
+  mosquitto_log:
